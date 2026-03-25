@@ -37,3 +37,7 @@ class Product:
     
     def get_total_price(self):
         return self.price * self.quantity
+    
+    def apply_discount(self, discount):
+        return  self.price * (1 - discount)
+
