@@ -37,3 +37,9 @@ class Product:
     
     def get_total_price(self):
         return self.price * self.quantity
+    def check_stock(self):
+        if self.quantity == 0:
+            raise InsufficientStockError(f"Товара нет на складе: {self.quantity}")
+        return True
+    def update_stock(self, amount):
+        self.quantity += amount
