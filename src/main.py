@@ -776,11 +776,70 @@
 # lst = [1, 2, 3]
 # lst.append(4)
 # print(lst.pop(1))
-def outer(x):
-    def inner(y):
-        return x + y
-    return inner
+# def outer(x):
+#     def inner(y):
+#         return x + y
+#     return inner
 
-func = outer(10)
-print(func(5))
-print(outer(20)(30))
+# func = outer(10)
+# print(func(5))
+# print(outer(20)(30))
+
+# class Person:
+#     def __init__(self, name):
+#         self.name = name
+
+#     def __str__(self):
+#         return f"Person: {self.name}"
+
+#     def __repr__(self):
+#         return f"Person('{self.name}')"
+
+# p = Person("Alice")
+# print(p)
+# print(repr(p))
+# print(str(p))
+# class A:
+#     def method(self):
+#         return "A"
+
+# class B(A):
+#     def method(self):
+#         return "B" + super().method()
+
+# class C(A):
+#     def method(self):
+#         return "C" + super().method()
+
+# class D(B, C):
+#     def method(self):
+#         return "D" + super().method()
+
+# print(D().method())
+# try:
+#     raise ValueError("ошибка")
+# except ZeroDivisionError:
+#     print("ZeroDivision")
+# except ValueError as e:
+#     print(f"ValueError: {e}")
+#     raise
+# except Exception:
+#     print("Exception")
+# finally:
+#     print("finally")
+A = {1: '1',
+     1.0: '2',
+     True: '3'}
+print(A)
+class A:
+    pass
+class B:
+    pass
+class C(A, B):
+    pass    
+class D(B,A):
+    pass
+class E(C,D):
+    pass
+e = E()
+print(e.mro())
