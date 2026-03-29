@@ -32,7 +32,7 @@ class Product:
     
     def sell(self, amount):
         if self.quantity < amount:
-            raise InsufficientStockError(f"Товара недостаточно. На складе: {self.quantity}, требуется: {amount}")
+            raise InsufficientStockError(f"Товара недостаточно. На складе: {self.quantity}, требуется: {amount}") #Товара недостаточно
         self.quantity -= amount
     
     def get_total_price(self):
