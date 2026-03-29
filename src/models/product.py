@@ -42,3 +42,6 @@ class Product:
             raise InsufficientStockError(f"Товара нет на складе: {self.quantity}") #Если товара нет на складе, то выбрасываем исключение
     def update_stock(self, amount):
         self.quantity += amount
+
+    def get_category(self):
+        return f'Категория товара {self.name}'
