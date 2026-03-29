@@ -45,3 +45,5 @@ class Product:
 
     def calculate_shipping(self,delivery_cost):
         return self.price * self.quantity + delivery_cost
+    def get_category(self):
+        return f'Категория товара {self.name}'
