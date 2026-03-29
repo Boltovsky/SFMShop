@@ -42,3 +42,6 @@ class Product:
             raise InsufficientStockError(f"Товара нет на складе: {self.quantity}") #Если товара нет на складе, то выбрасываем исключение
     def update_stock(self, amount):
         self.quantity += amount
+
+    def calculate_shipping(self,delivery_cost):
+        return self.price * self.quantity + delivery_cost
