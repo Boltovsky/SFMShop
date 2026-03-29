@@ -32,8 +32,18 @@ class Product:
     
     def sell(self, amount):
         if self.quantity < amount:
-            raise InsufficientStockError(f"Товара недостаточно. На складе: {self.quantity}, требуется: {amount}")
+            raise InsufficientStockError(f"Товара недостаточно. На складе: {self.quantity}, требуется: {amount}") #Товара недостаточно
         self.quantity -= amount
     
     def get_total_price(self):
         return self.price * self.quantity
+    def check_stock(self):
+        if self.quantity == 0:
+            raise InsufficientStockError(f"Товара нет на складе: {self.quantity}") #Если товара нет на складе, то выбрасываем исключение
+    def update_stock(self, amount):
+        self.quantity += amount
+
+    def calculate_shipping(self,delivery_cost):
+        return self.price * self.quantity + delivery_cost
+    def get_category(self):
+        return f'Категория товара {self.name}'
